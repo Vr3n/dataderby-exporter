@@ -1,6 +1,6 @@
 # dataderby-exporter
 
-Read-only BepInEx 6 plugin for Football Manager 27 that exports Squad, Scouting and Competition data directly to CSV from native in-game export buttons.
+Mod Football Manager 27 that exports Squad, Scouting and Competition data directly to CSV from native in-game export buttons.
 
 - **Plugin name:** `dataderby-exporter`
 - **Plugin GUID:** `com.virenpatel.dataderby-exporter`
