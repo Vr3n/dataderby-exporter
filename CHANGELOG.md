@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 ## 0.1.0 — 2026-12-18
 
@@ -13,3 +13,4 @@ Initial standalone release of **dataderby-exporter**.
 - Export Competition button adapts to visible controls in the competition header row beside the title.
 - Fixed Export Squad placement when moving between Squad Overview and First Team pages.
 - Added regression tests, CLI, performance harness and release packaging.
+- Added a bundled package containing the unmodified official BepInEx 6.0.0-be.793 IL2CPP Windows x64 build, plus the official BepInEx download link in the README.

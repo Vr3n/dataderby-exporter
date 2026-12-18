@@ -6,14 +6,30 @@ Read-only BepInEx 6 plugin for Football Manager 27 that exports Squad, Scouting 
 - **Plugin GUID:** `com.virenpatel.dataderby-exporter`
 - **Current version:** `0.1.0`
 - **Installed folder:** `BepInEx\plugins\dataderby-exporter\dataderby-exporter.dll`
-- **Game build:** FM 27.2.0+2531741 (Unity 6000.3.18f1-custom2, BepInEx 6.0.0-be.793)
+- **Game build:** FM 27.2.0+2531741 (Unity 6000.3.18f1-custom2)
+- **Tested BepInEx:** **6.0.0-be.793** (`dbc82f0`, Unity IL2CPP, Windows x64)
 - **Access model:** read-only UI/binding reads only. The plugin does not write to game memory or modify protected game files.
+
+## BepInEx requirement and official download
+
+This plugin is built and tested against **BepInEx 6.0.0-be.793+dbc82f0 for Unity IL2CPP (Windows x64)**. BepInEx 5 (Mono) is not compatible with FM27.
+
+- Official BepInEx website: <https://bepinex.dev/>
+- Official BepInEx bleeding-edge builds page: <https://builds.bepinex.dev/projects/bepinex_be>
+- Direct official download for the tested build (**BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793+dbc82f0.zip**):  
+  <https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip>
+
+Official BepInEx build SHA256: `5b63d7d0e92a2448ccd13b738ff95ff1cc1026c6d718555d4df8e6c824953ac4`.
+
+For convenience, a second downloadable package bundles the unmodified official BepInEx 6.0.0-be.793 IL2CPP Windows x64 build with this plugin. Users who already have BepInEx installed should use the smaller plugin-only package.
 
 ## Install
 
-1. Install BepInEx 6 IL2CPP for FM27 if it is not already installed.
-2. Download the release package `dist/dataderby-exporter-0.1.0.zip`.
-3. Extract the archive into the Football Manager 27 game folder. The archive contains:
+Always make sure the game is closed before extracting files.
+
+### Option A — plugin only (BepInEx already installed)
+
+Download `dist/dataderby-exporter-0.1.0.zip` and extract it into the Football Manager 27 game folder (the folder containing `fm.exe`). The archive contains:
 
 ```text
 BepInEx/
@@ -25,6 +41,14 @@ CHANGELOG.md
 ```
 
 The only installed plugin file is `BepInEx\plugins\dataderby-exporter\dataderby-exporter.dll`. BepInEx creates its own config at `BepInEx\config\com.virenpatel.dataderby-exporter.cfg`.
+
+### Option B — bundled with BepInEx (recommended for new users without BepInEx)
+
+Download `dist/dataderby-exporter-0.1.0-bepinex-6.0.0-be.793-win-x64.zip` and extract it into the Football Manager 27 game folder.
+
+This package contains the unmodified official **BepInEx 6.0.0-be.793+dbc82f0 Unity IL2CPP win-x64** files (including `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version`, `dotnet\`, and `BepInEx\core\`) plus `BepInEx\plugins\dataderby-exporter\dataderby-exporter.dll`.
+
+Do not use the bundled package to overwrite an existing BepInEx installation that you have already customised; use Option A instead.
 
 ## In-game export buttons
 
@@ -85,13 +109,19 @@ Build the plugin against an explicit BepInEx installation if needed:
 dotnet build plugin/Exporter/dataderby-exporter.csproj -c Release -p:BepInExDir="C:\games\Football Manager 27\BepInEx"
 ```
 
-## Create the release package
+## Create the release packages
 
 ```powershell
 pwsh scripts/package.ps1
 ```
 
-This builds the plugin, stages the install layout, writes `dist/dataderby-exporter-0.1.0.zip` and its `.sha256` checksum.
+This builds and writes:
+
+- `dist/dataderby-exporter-0.1.0.zip` — plugin-only package
+- `dist/dataderby-exporter-0.1.0-bepinex-6.0.0-be.793-win-x64.zip` — plugin plus unmodified official BepInEx 6.0.0-be.793 IL2CPP win-x64
+- `.sha256` checksum files for both packages
+
+The packager downloads the pinned official BepInEx build from the official BepInBuilds URL if it is not already cached, and verifies its SHA256.
 
 ## Repository layout
 
@@ -102,6 +132,7 @@ tools/DataDerby.Exporter.Cli/       optional command-spool CLI
 tools/ExporterTests/                core tests
 tools/ExporterPerf/                 benchmark/performance harness
 scripts/package.ps1                 release packager
+dist/                               downloadable release packages
 ```
 
 ## Safety
