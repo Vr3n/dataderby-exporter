@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>dataderby-exporter</AssemblyName>
+    <RootNamespace>DataDerby.Exporter</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Version>0.1.0</Version>
+    <BepInExDir>C:\games\Football Manager 27\BepInEx</BepInExDir>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <NoWarn>$(NoWarn);CS0168;CS0219;CS0649;CS0414;CS8632</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ExporterCore\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Presets\export_presets.json" LogicalName="DataDerby.Exporter.Presets.export_presets.json" Condition="Exists('Presets\export_presets.json')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core"><HintPath>$(BepInExDir)\core\BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(BepInExDir)\core\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(BepInExDir)\interop\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(BepInExDir)\interop\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIElementsModule"><HintPath>$(BepInExDir)\interop\UnityEngine.UIElementsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(BepInExDir)\interop\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SI.Core"><HintPath>$(BepInExDir)\interop\SI.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SI.Bindable"><HintPath>$(BepInExDir)\interop\SI.Bindable.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SI.Bindable.Reference.Core"><HintPath>$(BepInExDir)\interop\SI.Bindable.Reference.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SI.Interop"><HintPath>$(BepInExDir)\interop\SI.Interop.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FM.UI"><HintPath>$(BepInExDir)\interop\FM.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FM.GamePlugin"><HintPath>$(BepInExDir)\interop\FM.GamePlugin.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FM.Match"><HintPath>$(BepInExDir)\interop\FM.Match.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SI.Match"><HintPath>$(BepInExDir)\interop\SI.Match.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SI.MatchTypes"><HintPath>$(BepInExDir)\interop\SI.MatchTypes.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SI.UI"><HintPath>$(BepInExDir)\interop\SI.UI.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

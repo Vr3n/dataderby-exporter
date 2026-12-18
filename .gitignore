@@ -1,0 +1,8 @@
+# Build output
+**/bin/
+**/obj/
+*.pdb
+
+# Test / local staging
+dist/stage/
+*.tmp
